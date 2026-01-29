@@ -1,0 +1,76 @@
+PetroManage - Oil & Gas Asset & Operations Management System
+PetroManage is a centralized web application designed for oil and gas companies to manage assets, monitor production workflows, and streamline maintenance operations. It improves operational efficiency and ensures regulatory compliance across multiple sites.
+
+The system consists of 5 Core Modules, with additional support pages for Landing, Profile, and Authentication.
+
+👨‍💻 My Contribution
+I am responsible for the Authentication & User Management Module, which serves as the secure gateway for the entire application.
+
+Key Responsibilities:
+
+Backend Development: Built secure REST APIs using Java (Spring Boot).
+Frontend Integration: Developed responsive Login and Registration pages using React.
+
+Security Implementation:
+
+Role-Based Access Control (RBAC): Strict validation preventing unauthorized access (e.g., Managers cannot log in as Admins).
+Secure Registration: Duplicate email validation and role assignment.
+Password Recovery: Implemented a secure OTP-based "Forgot Password" flow using Mailtrap.
+
+🏗️ Project Modules
+The complete system architecture includes:
+
+Authentication & User Management (My Module)
+Login / Registration / Profile Management
+Secure Session Handling
+Asset Registration & Lifecycle Management
+Production Planning & Tracking
+Maintenance Scheduling & Work Order Management
+Compliance & Safety Reporting
+Plus: Analytics & Dashboard Module
+
+🛠️ Tech Stack
+Frontend: React.js (Operations & Admin Dashboards)
+Backend: Java (Spring Boot) - REST API Architecture
+Database: MySQL (Structured Asset & Production Data)
+Email Service: Mailtrap (SMTP for OTPs)
+
+Documentation: Swagger UI / OpenAPI
+
+🚀 Authentication Flow (My Work)
+1. User Registration
+Endpoint: POST /auth/register
+Process: Accepts Name, Email, Password, and Role. Checks for existing users before saving to MySQL.
+
+2. Secure Login
+Endpoint: POST /auth/login
+Security Check: Verifies Email & Password AND strictly enforces Role matching (Manager vs. Admin) to prevent privilege escalation.
+
+3. Forgot Password (OTP)
+Endpoint: POST /auth/forgot-password
+Process: Generates a 6-digit OTP, saves it with a timestamp in the database, and emails it via Mailtrap.
+
+4. Reset Password
+Endpoint: PUT /auth/reset-password
+Process: Verifies OTP validity (time limit & correctness) before updating the user credentials.
+
+⚙️ How to Run (Backend)
+Clone the repository.
+
+Configure src/main/resources/application.properties:
+
+Properties
+
+spring.datasource.url=jdbc:mysql://localhost:3306/Petromanage
+spring.datasource.username=root
+spring.datasource.password=YOUR_DB_PASS
+spring.mail.username=YOUR_MAILTRAP_USER
+spring.mail.password=YOUR_MAILTRAP_PASS
+Run the BackendApplication.java file.
+
+The server will start on http://localhost:8081.
+
+📖 API Documentation
+Once the server is running, you can access the full API documentation and test endpoints directly via Swagger UI:
+
+👉 http://localhost:8081/swagger-ui/index.html
